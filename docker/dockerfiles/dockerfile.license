@@ -12,6 +12,7 @@ RUN apt-get update && \
         dmidecode \
         && rm -rf /var/lib/apt/lists/*
 
+COPY ./conf-files/ls_appserver.ini /totvs/license/bin/appserver/
 COPY ./conf-files/ls_appserver.ini /tmp/
 COPY ./build/license/entrypoint-license.sh /opt/
 
