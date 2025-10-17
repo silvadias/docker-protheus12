@@ -9,8 +9,10 @@ LABEL maintainer="Seu Nome <seu.email@example.com>"
 RUN apt-get update && \
     apt-get upgrade -y && \
     apt-get install -y --no-install-recommends \
-    && rm -rf /var/lib/apt/lists/*
+        dmidecode \
+        && rm -rf /var/lib/apt/lists/*
 
+COPY ./conf-files/ls_appserver.ini /totvs/license/bin/appserver/
 COPY ./conf-files/ls_appserver.ini /tmp/
 COPY ./build/license/entrypoint-license.sh /opt/
 

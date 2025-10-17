@@ -7,6 +7,11 @@ services:
       dockerfile: dockerfile.license
     container_name: license
     image: license-image
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    privileged: true
     environment:
       LD_LIBRARY_PATH: /totvs/license/bin/appserver
     ports:
